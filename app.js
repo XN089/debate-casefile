@@ -20,7 +20,7 @@ function stamp() {
 
 const SEED = {
   version: 1,
-  settings: { title: DEFAULT_TITLE, background: '' },
+  settings: { title: DEFAULT_TITLE, background: '', announcement: '' },
   collapsed: [],
   categories: [
     {
@@ -97,7 +97,7 @@ function normalize(d) {
   const s = d.settings || {};
   return {
     version: 1,
-    settings: { title: s.title || DEFAULT_TITLE, background: typeof s.background === 'string' ? s.background : '' },
+    settings: { title: s.title || DEFAULT_TITLE, background: typeof s.background === 'string' ? s.background : '', announcement: typeof s.announcement === 'string' ? s.announcement : '' },
     collapsed: safeArr(d.collapsed),
     categories: safeArr(d.categories).map(c => ({
       id: c.id || uid('c'), name: c.name || '未命名分类', description: c.description || '',
@@ -437,7 +437,12 @@ function openEditor(cfg) {
         <div class="settings-preview" id="bgPreview">${bg ? `<img src="${esc(bg)}" alt="背景预览">` : '未设置背景'}</div>
         <input type="hidden" name="background" id="bgValue" value="${esc(bg)}">
         <div class="settings-actions"><button type="button" class="btn btn-ghost btn-sm" id="clearBgBtn">清除背景</button></div>
-      </div>`;
+      </div>` +
+      field('首页公告', 'announcement', cfg.data.announcement || '', {
+        textarea: true,
+        placeholder: '例如：本站已更新，欢迎查看新内容。留空则不弹公告。',
+        hint: '访客每次打开网站都会看到，点 × 关闭'
+      });
   } else {
     const side = String(cfg.data.side || 'GOV').toUpperCase();
     html = `<div class="field-row">
@@ -475,7 +480,8 @@ function collectEditor() {
   const logic = [...el('modalBody').querySelectorAll('.step-input')].map(i => i.value.trim()).filter(Boolean);
   return { name: get('name'), description: get('description'), title: get('title'), tag: get('tag'),
     context: get('context'), side: get('side'), slot: get('slot'), claim: get('claim'),
-    logic, evidence: get('evidence'), rebuttal: get('rebuttal'), background: get('background') };
+    logic, evidence: get('evidence'), rebuttal: get('rebuttal'), background: get('background'),
+    announcement: get('announcement') };
 }
 
 /* ---------- Helpers for finding data ---------- */
@@ -598,7 +604,7 @@ el('addCategoryBtn').addEventListener('click', () => {
 
 el('settingsBtn').addEventListener('click', () => {
   openEditor({ type: 'settings', title: '个性化设置', data: state.settings || {}, onSubmit: d => {
-    state.settings = { title: d.title || DEFAULT_TITLE, background: d.background || '' };
+    state.settings = { title: d.title || DEFAULT_TITLE, background: d.background || '', announcement: d.announcement || '' };
     commit('个性化设置已保存');
   } });
 });
@@ -727,6 +733,21 @@ el('snapshotBtn').addEventListener('click', () => {
   toast('已生成 data.json，替换项目中的同名文件并重新部署即可更新公开内容');
 });
 
+function showAnnouncement() {
+  const text = ((state.settings && state.settings.announcement) || '').trim();
+  if (!text) return;
+  el('announcementText').textContent = text;
+  el('announcementBackdrop').hidden = false;
+}
+
+el('announcementClose').addEventListener('click', () => {
+  el('announcementBackdrop').hidden = true;
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !el('announcementBackdrop').hidden) el('announcementBackdrop').hidden = true;
+});
+
 async function boot() {
   const editMode = new URLSearchParams(location.search).has('edit');
   if (!editMode) {
@@ -745,6 +766,7 @@ async function boot() {
     } catch (e) { /* 没有数据文件时使用本地编辑模式 */ }
   }
   render();
+  if (ui.readonly) showAnnouncement();
   save();
 }
 

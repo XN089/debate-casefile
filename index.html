@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="鑻辫京 Casefile 鈥?鍒嗙被鏁寸悊杈╅銆佽鐐广€侀€昏緫閾句笌鎵规敞鐨勯暱鏈熻祫鏂欏簱">
+  <title>Debate Casefile 路 鑻辫京璧勬枡搴?/title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">DC</div>
+        <div class="brand-text">
+          <div class="brand-title">Debate Casefile</div>
+          <div class="brand-sub">鑻辫京杈╅ 路 璁虹偣 路 鎵规敞搴?/div>
+        </div>
+      </div>
+
+      <div class="side-search">
+        <span class="search-icon" aria-hidden="true">鈱?/span>
+        <input id="searchInput" type="search" placeholder="鎼滅储杈╅銆佽鐐广€佹壒娉ㄢ€? autocomplete="off" aria-label="鎼滅储">
+      </div>
+
+      <div class="toc-heading">
+        <span>鐩綍</span>
+        <span class="toc-count" id="tocCount"></span>
+      </div>
+      <nav class="toc" id="toc" aria-label="鐩綍瀵艰埅"></nav>
+
+      <div class="side-actions">
+        <button id="addCategoryBtn" class="btn btn-primary btn-block">锛?鏂板缓鍒嗙被</button>
+        <button id="snapshotBtn" class="btn btn-ghost btn-block snapshot-btn">鐢熸垚鍏紑蹇収 data.json</button>
+        <div class="side-row">
+          <button id="exportBtn" class="btn btn-ghost">瀵煎嚭澶囦唤</button>
+          <button id="importBtn" class="btn btn-ghost">瀵煎叆澶囦唤</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <div class="save-status" id="saveStatus"><span class="dot"></span>鎵€鏈夋洿鏀瑰凡鑷姩淇濆瓨</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">鎴戠殑 Casefile</h1>
+          <p class="topbar-sub" id="pageSub">鎸夊垎绫绘暣鐞嗚京棰橈紝鍦ㄨ鐐逛笅璁板綍閫昏緫閾句笌鎵规敞</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="collapseAllBtn" class="btn btn-ghost">鎶樺彔鍏ㄩ儴</button>
+          <button id="expandAllBtn" class="btn btn-ghost">灞曞紑鍏ㄩ儴</button>
+        </div>
+      </header>
+      <div class="readonly-banner" id="readonlyBanner" hidden>杩欐槸鍏紑蹇収锛屼粎渚涙祻瑙堛€傚唴瀹圭敱缁存姢鑰呮洿鏂般€?/div>
+      <div class="content" id="content"></div>
+      <footer class="page-footer" id="pageFooter">鏁版嵁淇濆瓨鍦ㄦ娴忚鍣ㄤ腑 路 寤鸿瀹氭湡浣跨敤銆屽鍑哄浠姐€嶄繚瀛?JSON 鏂囦欢</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">缂栬緫</h2>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="鍏抽棴">脳</button>
+      </div>
+      <form id="modalForm">
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="modalCancel">鍙栨秷</button>
+          <button type="submit" class="btn btn-primary">淇濆瓨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

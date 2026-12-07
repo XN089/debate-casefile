@@ -349,7 +349,7 @@ function applySettings() {
   if (el('pageTitle') && el('pageTitle').textContent !== title) el('pageTitle').textContent = title;
   const bg = s.background || '';
   document.body.style.backgroundImage = bg
-    ? `linear-gradient(rgba(246,247,249,.86), rgba(246,247,249,.86)), url("${bg.replace(/"/g, '%22')}")`
+    ? `linear-gradient(rgba(246,247,249,.38), rgba(246,247,249,.38)), url("${bg.replace(/"/g, '%22')}")`
     : '';
   document.body.style.backgroundSize = bg ? 'cover' : '';
   document.body.style.backgroundPosition = bg ? 'center' : '';

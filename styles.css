@@ -263,6 +263,13 @@ a { color: inherit; text-decoration: none; }
 .page-footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
 
 .snapshot-btn { margin-top: 8px; font-size: 11.5px; }
+.settings-preview {
+  width: 100%; height: 110px; margin-top: 8px; border: 1px dashed var(--line);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; color: var(--muted); font-size: 12px; background: #fafbfc;
+}
+.settings-preview img { width: 100%; height: 100%; object-fit: cover; }
+.settings-actions { display: flex; gap: 8px; margin-top: 8px; }
 .readonly-banner {
   margin: 4px 0 18px; padding: 10px 14px; border-radius: 9px;
   background: var(--accent-soft); border: 1px solid #dcdffa; color: #4b43c4;

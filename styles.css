@@ -277,7 +277,7 @@ body.readonly .topbar-actions,
 body.readonly .anno-head .link-btn,
 body.readonly .anno-item .icon-btn { display: none !important; }
 body.readonly .topbar h1::after {
-  content: "鍏紑蹇収"; display: inline-block; margin-left: 10px; vertical-align: middle;
+  content: "公开快照"; display: inline-block; margin-left: 10px; vertical-align: middle;
   padding: 2px 8px; border-radius: 5px; background: var(--accent-soft);
   color: #5145d6; font-size: 11px; font-weight: 700;
 }

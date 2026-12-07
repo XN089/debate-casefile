@@ -1,7 +1,7 @@
-/* Debate Casefile 鈥?绾墠绔湰鍦拌祫鏂欏簱锛屾暟鎹繚瀛樺湪 localStorage */
+/* Debate Casefile — 纯前端本地资料库，数据保存在 localStorage */
 
 const STORAGE_KEY = 'debate-casefile-v1';
-const SLOTS = ['鈥?, 'PM', 'LO', 'MG', 'MO', 'GW', 'OW', 'GL', 'OL'];
+const SLOTS = ['—', 'PM', 'LO', 'MG', 'MO', 'GW', 'OW', 'GL', 'OL'];
 
 function uid(prefix) {
   return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -22,27 +22,27 @@ const SEED = {
   collapsed: [],
   categories: [
     {
-      id: 'c_env', name: '鐜涓庤兘婧?, description: '姹℃煋娌荤悊銆佹皵鍊欐斂绛栥€佽兘婧愯浆鍨?,
+      id: 'c_env', name: '环境与能源', description: '污染治理、气候政策、能源转型',
       motions: [
         {
           id: 'm_plastic', title: 'This House would ban single-use plastics', tag: 'Domestic Policy',
-          context: '瀹氫箟锛氫竴娆℃€у鏂欐寚浣跨敤涓€娆″悗鍗宠涓㈠純鐨勫鏂欏寘瑁呫€侀鍏蜂笌璐墿琚嬨€傜鐢ㄨ寖鍥翠负闆跺敭涓庨楗満鏅€?,
-          annotations: [anno('娉ㄦ剰鍖哄垎銆岀鐢ㄣ€嶄笌銆屾敹璐广€嶏細OPP 瀹规槗鏀诲嚮鍏ㄩ潰绂佺敤涓嶅彲琛岋紝鍙澶囧垎绾у疄鏂界殑鏇夸唬鏂规銆?, '12-07 09:30')],
+          context: '定义：一次性塑料指使用一次后即被丢弃的塑料包装、餐具与购物袋。禁用范围为零售与餐饮场景。',
+          annotations: [anno('注意区分「禁用」与「收费」：OPP 容易攻击全面禁用不可行，可预备分级实施的替代方案。', '12-07 09:30')],
           arguments: [
             {
-              id: 'a_plastic_gov', side: 'GOV', slot: 'PM', title: '鍑忓皯娴锋磱濉戞枡鍏ユ捣閲?,
-              claim: '涓€娆℃€у鏂欏洖鏀剁巼浣庛€佺敓鍛藉懆鏈熺煭锛屾槸娴锋磱濉戞枡姹℃煋鐨勯噸瑕佹潵婧愶紱浠庝緵缁欑绂佺敤鑳界洿鎺ュ噺灏戝叆娴烽噺銆?,
-              logic: ['涓€娆℃€у鏂欐秷璐归噺澶т笖鍥炴敹鐜囨瀬浣?, '鏈鍥炴敹鐨勫鏂欑粡闆ㄦ按涓庢渤娴佽繘鍏ユ捣娲?, '娴锋磱鐢熺墿璇骞跺舰鎴愬井濉戞枡锛岃繘鍏ラ鐗╅摼', '绂佺敤鍓婂噺甯傚満渚涚粰 鈫?婧愬ご鍑忓皯鍏ユ捣閲?],
-              evidence: 'UNEP 浼拌姣忓勾绾?1100 涓囧惃濉戞枡杩涘叆娴锋磱鐢熸€佺郴缁熴€?,
-              rebuttal: '棰勫垽 OPP锛氭浛浠ｆ潗鏂欙紙绾搞€佺敓鐗╁鏂欙級纰宠冻杩瑰彲鑳芥洿楂樸€傚洖搴旓細鍋氱敓鍛藉懆鏈熸瘮杈冿紝涓旀斂绛栧厑璁稿鍖荤枟绛夊満鏅渚嬪銆?,
-              annotations: [anno('閫昏緫閾剧 2 姝ユ渶闇€瑕佹暟鎹敮鎾戯紝璧涘墠鏌ヤ竴鏉″叿浣撴祦鍩熸暟鎹€?, '12-07 09:32')]
+              id: 'a_plastic_gov', side: 'GOV', slot: 'PM', title: '减少海洋塑料入海量',
+              claim: '一次性塑料回收率低、生命周期短，是海洋塑料污染的重要来源；从供给端禁用能直接减少入海量。',
+              logic: ['一次性塑料消费量大且回收率极低', '未被回收的塑料经雨水与河流进入海洋', '海洋生物误食并形成微塑料，进入食物链', '禁用削减市场供给 → 源头减少入海量'],
+              evidence: 'UNEP 估计每年约 1100 万吨塑料进入海洋生态系统。',
+              rebuttal: '预判 OPP：替代材料（纸、生物塑料）碳足迹可能更高。回应：做生命周期比较，且政策允许对医疗等场景设例外。',
+              annotations: [anno('逻辑链第 2 步最需要数据支撑，赛前查一条具体流域数据。', '12-07 09:32')]
             },
             {
-              id: 'a_plastic_opp', side: 'OPP', slot: 'LO', title: '绂佺敤鎴愭湰杞珌缁欎綆鏀跺叆缇や綋',
-              claim: '涓€娆℃€у鏂欏粔浠蜂笖鍗敓锛屽叏闈㈢鐢ㄤ細鎶珮鍖呰鎴愭湰锛屾渶缁堢敱娑堣垂鑰呬笌灏忓晢鎴锋壙鎷呫€?,
-              logic: ['鏇夸唬鍖呰鏉愭枡鍗曚綅鎴愭湰鏇撮珮', '灏忓晢鎴蜂笌浣庢敹鍏ユ秷璐硅€呬环鏍煎脊鎬ф洿澶?, '鎴愭湰涓婂崌 鈫?鐢熸椿璐熸媴鍔犻噸銆佸崼鐢熸爣鍑嗕笅闄?, '搴旀敼鐢ㄦ娂閲戣繑杩樹笌鍥炴敹婵€鍔辫€岄潪绂佺敤'],
+              id: 'a_plastic_opp', side: 'OPP', slot: 'LO', title: '禁用成本转嫁给低收入群体',
+              claim: '一次性塑料廉价且卫生，全面禁用会抬高包装成本，最终由消费者与小商户承担。',
+              logic: ['替代包装材料单位成本更高', '小商户与低收入消费者价格弹性更大', '成本上升 → 生活负担加重、卫生标准下降', '应改用押金返还与回收激励而非禁用'],
               evidence: '',
-              rebuttal: '棰勫垽 GOV锛氬彲鐢ㄨˉ璐寸紦鍐层€傚洖搴旓細琛ヨ创鐨勮储鏀挎垚鏈笌鎵ц闅惧害鍚屾牱闇€瑕佽璁″叆銆?,
+              rebuttal: '预判 GOV：可用补贴缓冲。回应：补贴的财政成本与执行难度同样需要被计入。',
               annotations: []
             }
           ]
@@ -53,9 +53,9 @@ const SEED = {
           annotations: [],
           arguments: [
             {
-              id: 'a_nuclear_gov', side: 'GOV', slot: 'PM', title: '鏍哥數鎻愪緵绋冲畾鐨勫熀鑽风數鍔?,
-              claim: '椋庡厜鍑哄姏闂存瓏鎬у己锛屾牳鐢靛彲鍏ㄥぉ鍊欑ǔ瀹氫緵鐢碉紝鏄彲鍐嶇敓鑳芥簮缁勫悎鐨勫繀瑕佽ˉ鍏呫€?,
-              logic: ['浣庣⒊杞瀷闇€瑕佹寔缁ǔ瀹氱殑鐢靛姏渚涚粰', '椋庡厜渚濊禆澶╂皵锛屽瓨鍦ㄦ棩鍐呬笌瀛ｈ妭娉㈠姩', '鍌ㄨ兘鎴愭湰涓庤妯＄洰鍓嶉毦浠ュ畬鍏ㄨˉ瓒虫尝鍔?, '鏍哥數鎻愪緵浣庣⒊鍩鸿嵎 鈫?鎻愰珮鐢电綉鍙潬鎬?],
+              id: 'a_nuclear_gov', side: 'GOV', slot: 'PM', title: '核电提供稳定的基荷电力',
+              claim: '风光出力间歇性强，核电可全天候稳定供电，是可再生能源组合的必要补充。',
+              logic: ['低碳转型需要持续稳定的电力供给', '风光依赖天气，存在日内与季节波动', '储能成本与规模目前难以完全补足波动', '核电提供低碳基荷 → 提高电网可靠性'],
               evidence: '', rebuttal: '', annotations: []
             }
           ]
@@ -63,18 +63,18 @@ const SEED = {
       ]
     },
     {
-      id: 'c_edu', name: '鏁欒偛涓庡鏈?, description: '璇勪及鏂瑰紡銆佽绋嬭璁°€佹暀鑲插叕骞?,
+      id: 'c_edu', name: '教育与学术', description: '评估方式、课程设计、教育公平',
       motions: [
         {
           id: 'm_grades', title: 'This House would abolish letter grades in universities', tag: 'Education',
-          context: '瀹氫箟锛氬彇娑堝瓧姣嶇瓑绾э紝鏀逛负閫氳繃/涓嶉€氳繃涓庤缁嗕功闈㈠弽棣堛€?,
+          context: '定义：取消字母等级，改为通过/不通过与详细书面反馈。',
           annotations: [],
           arguments: [
             {
-              id: 'a_grades_gov', side: 'GOV', slot: 'PM', title: '瀛楁瘝绛夌骇鎸ゅ帇娣卞害瀛︿範',
-              claim: '绛夌骇瀵煎悜浣垮鐢熻拷姹傚垎鏁版渶澶у寲鑰岄潪鐞嗚В锛屽噺灏戞帰绱㈡€у涔犱笌鍙嶉璐ㄩ噺銆?,
-              logic: ['绛夌骇鏄█缂轰笖楂樺彲瑙佸害鐨勫閮ㄦ縺鍔?, '瀛︾敓鎹浼樺寲鎶曞叆锛屼紭鍏堥€夋嫨鏄撳緱鍒嗕换鍔?, '鎺㈢储涓庤瘯閿欒鍥為伩 鈫?娣卞害瀛︿範鍙楁崯', '鍙栨秷绛夌骇銆佸己鍖栧弽棣堝彲閲嶅缓瀛︿範鍔ㄦ満'],
-              evidence: '', rebuttal: '棰勫垽 OPP锛氶泧涓婚渶瑕佺瓫閫変俊鍙枫€傚洖搴旓細鍙敤浣滃搧闆嗕笌鏍囧噯鍖栬兘鍔涙祴璇勬浛浠ｃ€?, annotations: []
+              id: 'a_grades_gov', side: 'GOV', slot: 'PM', title: '字母等级挤压深度学习',
+              claim: '等级导向使学生追求分数最大化而非理解，减少探索性学习与反馈质量。',
+              logic: ['等级是稀缺且高可见度的外部激励', '学生据此优化投入，优先选择易得分任务', '探索与试错被回避 → 深度学习受损', '取消等级、强化反馈可重建学习动机'],
+              evidence: '', rebuttal: '预判 OPP：雇主需要筛选信号。回应：可用作品集与标准化能力测评替代。', annotations: []
             }
           ]
         }
@@ -96,12 +96,12 @@ function normalize(d) {
     version: 1,
     collapsed: safeArr(d.collapsed),
     categories: safeArr(d.categories).map(c => ({
-      id: c.id || uid('c'), name: c.name || '鏈懡鍚嶅垎绫?, description: c.description || '',
+      id: c.id || uid('c'), name: c.name || '未命名分类', description: c.description || '',
       motions: safeArr(c.motions).map(m => ({
-        id: m.id || uid('m'), title: m.title || '鏈懡鍚嶈京棰?, tag: m.tag || '', context: m.context || '',
+        id: m.id || uid('m'), title: m.title || '未命名辩题', tag: m.tag || '', context: m.context || '',
         annotations: safeArr(m.annotations).map(n => ({ id: n.id || uid('n'), text: n.text || '', createdAt: n.createdAt || '' })),
         arguments: safeArr(m.arguments).map(a => ({
-          id: a.id || uid('a'), side: a.side || 'GOV', slot: a.slot || '鈥?, title: a.title || '鏈懡鍚嶈鐐?,
+          id: a.id || uid('a'), side: a.side || 'GOV', slot: a.slot || '—', title: a.title || '未命名论点',
           claim: a.claim || '', logic: safeArr(a.logic), evidence: a.evidence || '', rebuttal: a.rebuttal || '',
           annotations: safeArr(a.annotations).map(n => ({ id: n.id || uid('n'), text: n.text || '', createdAt: n.createdAt || '' }))
         }))
@@ -114,7 +114,7 @@ function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return normalize(JSON.parse(raw));
-  } catch (e) { /* 棣栨浣跨敤鎴栧瓨鍌ㄤ笉鍙敤 */ }
+  } catch (e) { /* 首次使用或存储不可用 */ }
   return clone(SEED);
 }
 
@@ -124,10 +124,10 @@ function save() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     status.classList.remove('warn');
-    status.innerHTML = `<span class="dot"></span>宸蹭繚瀛?路 ${stamp().slice(-5)}`;
+    status.innerHTML = `<span class="dot"></span>已保存 · ${stamp().slice(-5)}`;
   } catch (e) {
     status.classList.add('warn');
-    status.innerHTML = '<span class="dot"></span>鑷姩淇濆瓨涓嶅彲鐢紝璇峰鍑哄浠?;
+    status.innerHTML = '<span class="dot"></span>自动保存不可用，请导出备份';
   }
 }
 
@@ -183,7 +183,7 @@ function filtered() {
 /* ---------- Render ---------- */
 
 function toggleBtn(id, collapsed) {
-  return `<button class="icon-btn" data-act="toggle" data-id="${esc(id)}" title="${collapsed ? '灞曞紑' : '鎶樺彔'}">${collapsed ? '鈻? : '鈻?}</button>`;
+  return `<button class="icon-btn" data-act="toggle" data-id="${esc(id)}" title="${collapsed ? '展开' : '折叠'}">${collapsed ? '▸' : '▾'}</button>`;
 }
 
 function annotationsHtml(owner, kind) {
@@ -192,20 +192,20 @@ function annotationsHtml(owner, kind) {
   return `
     <div class="annotations">
       <div class="anno-head">
-        <span class="anno-label">鎵规敞 路 ${list.length}</span>
-        <button class="link-btn" data-act="add-note" data-kind="${kind}" data-id="${esc(owner.id)}">锛?娣诲姞鎵规敞</button>
+        <span class="anno-label">批注 · ${list.length}</span>
+        <button class="link-btn" data-act="add-note" data-kind="${kind}" data-id="${esc(owner.id)}">＋ 添加批注</button>
       </div>
       ${list.length ? `<div class="anno-list">${list.map(n => `
         <div class="anno-item">
           <span class="anno-time">${esc(n.createdAt)}</span>
           <span class="anno-text">${hl(n.text)}</span>
-          <button class="icon-btn danger" data-act="del-note" data-kind="${kind}" data-id="${esc(owner.id)}" data-note="${esc(n.id)}" title="鍒犻櫎鎵规敞">脳</button>
+          <button class="icon-btn danger" data-act="del-note" data-kind="${kind}" data-id="${esc(owner.id)}" data-note="${esc(n.id)}" title="删除批注">×</button>
         </div>`).join('')}</div>` : ''}
       ${composing ? `<div class="note-composer">
-        <textarea id="noteInput" placeholder="鍐欎笅鎵规敞锛氶€昏緫閾剧殑闂銆佸彲鑳界殑鏀诲嚮鐐广€侀渶瑕佽ˉ鐨勬暟鎹€?></textarea>
+        <textarea id="noteInput" placeholder="写下批注：逻辑链的问题、可能的攻击点、需要补的数据…"></textarea>
         <div class="note-actions">
-          <button class="btn btn-primary btn-sm" data-act="note-save" data-kind="${kind}" data-id="${esc(owner.id)}">淇濆瓨鎵规敞</button>
-          <button class="btn btn-ghost btn-sm" data-act="note-cancel">鍙栨秷</button>
+          <button class="btn btn-primary btn-sm" data-act="note-save" data-kind="${kind}" data-id="${esc(owner.id)}">保存批注</button>
+          <button class="btn btn-ghost btn-sm" data-act="note-cancel">取消</button>
         </div>
       </div>` : ''}
     </div>`;
@@ -219,22 +219,22 @@ function argumentHtml(a, catId, motionId, index, total) {
       <div class="arg-head">
         <div class="arg-title-wrap">
           <span class="side-badge ${isGov ? 'gov' : 'opp'}">${isGov ? 'GOV' : 'OPP'}</span>
-          ${a.slot && a.slot !== '鈥? ? `<span class="slot-badge">${esc(a.slot)}</span>` : ''}
+          ${a.slot && a.slot !== '—' ? `<span class="slot-badge">${esc(a.slot)}</span>` : ''}
           <h4 class="arg-title">${hl(a.title)}</h4>
         </div>
         <div class="card-actions">
-          <button class="icon-btn" data-act="move-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" data-dir="-1" title="涓婄Щ" ${index === 0 ? 'disabled' : ''}>鈫?/button>
-          <button class="icon-btn" data-act="move-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" data-dir="1" title="涓嬬Щ" ${index === total - 1 ? 'disabled' : ''}>鈫?/button>
-          <button class="icon-btn" data-act="dup-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" title="澶嶅埗璁虹偣">猝?/button>
-          <button class="icon-btn" data-act="edit-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" title="缂栬緫璁虹偣">鉁?/button>
-          <button class="icon-btn danger" data-act="del-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" title="鍒犻櫎璁虹偣">脳</button>
+          <button class="icon-btn" data-act="move-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" data-dir="-1" title="上移" ${index === 0 ? 'disabled' : ''}>↑</button>
+          <button class="icon-btn" data-act="move-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" data-dir="1" title="下移" ${index === total - 1 ? 'disabled' : ''}>↓</button>
+          <button class="icon-btn" data-act="dup-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" title="复制论点">⧉</button>
+          <button class="icon-btn" data-act="edit-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" title="编辑论点">✎</button>
+          <button class="icon-btn danger" data-act="del-arg" data-cat="${esc(catId)}" data-motion="${esc(motionId)}" data-id="${esc(a.id)}" title="删除论点">×</button>
         </div>
       </div>
       <div class="arg-body">
-        ${a.claim ? `<div class="row"><div class="row-label">鏍稿績涓诲紶</div><div class="row-text">${hl(a.claim)}</div></div>` : ''}
-        ${logic.length ? `<div class="row"><div class="row-label">閫昏緫閾?/div><div class="row-text"><div class="logic-chain">${logic.map((s, i) => `${i ? '<span class="logic-arrow">鈫?/span>' : ''}<span class="logic-step">${hl(s)}</span>`).join('')}</div></div></div>` : ''}
-        ${a.evidence ? `<div class="row"><div class="row-label">璇佹嵁</div><div class="row-text">${hl(a.evidence)}</div></div>` : ''}
-        ${a.rebuttal ? `<div class="row"><div class="row-label">鏀婚槻</div><div class="row-text">${hl(a.rebuttal)}</div></div>` : ''}
+        ${a.claim ? `<div class="row"><div class="row-label">核心主张</div><div class="row-text">${hl(a.claim)}</div></div>` : ''}
+        ${logic.length ? `<div class="row"><div class="row-label">逻辑链</div><div class="row-text"><div class="logic-chain">${logic.map((s, i) => `${i ? '<span class="logic-arrow">→</span>' : ''}<span class="logic-step">${hl(s)}</span>`).join('')}</div></div></div>` : ''}
+        ${a.evidence ? `<div class="row"><div class="row-label">证据</div><div class="row-text">${hl(a.evidence)}</div></div>` : ''}
+        ${a.rebuttal ? `<div class="row"><div class="row-label">攻防</div><div class="row-text">${hl(a.rebuttal)}</div></div>` : ''}
         ${annotationsHtml(a, 'arg')}
       </div>
     </article>`;
@@ -255,17 +255,17 @@ function motionHtml(m, catId) {
         </div>
         <div class="head-actions">
           ${toggleBtn(m.id, collapsed)}
-          <button class="btn btn-ghost btn-sm" data-act="add-arg" data-cat="${esc(catId)}" data-motion="${esc(m.id)}">锛?璁虹偣</button>
-          <button class="icon-btn" data-act="edit-motion" data-cat="${esc(catId)}" data-motion="${esc(m.id)}" title="缂栬緫杈╅">鉁?/button>
-          <button class="icon-btn danger" data-act="del-motion" data-cat="${esc(catId)}" data-motion="${esc(m.id)}" title="鍒犻櫎杈╅">脳</button>
+          <button class="btn btn-ghost btn-sm" data-act="add-arg" data-cat="${esc(catId)}" data-motion="${esc(m.id)}">＋ 论点</button>
+          <button class="icon-btn" data-act="edit-motion" data-cat="${esc(catId)}" data-motion="${esc(m.id)}" title="编辑辩题">✎</button>
+          <button class="icon-btn danger" data-act="del-motion" data-cat="${esc(catId)}" data-motion="${esc(m.id)}" title="删除辩题">×</button>
         </div>
       </div>
       <div class="motion-body" ${collapsed ? 'hidden' : ''}>
         ${m.context ? `<div class="motion-context">${hl(m.context)}</div>` : ''}
         ${annotationsHtml(m, 'motion')}
         ${args.length ? `<div class="arguments">${args.map((a, i) => argumentHtml(a, catId, m.id, i, args.length)).join('')}</div>`
-          : `<div class="no-result" style="text-align:left;padding:14px 0">杩樻病鏈夎鐐癸紝鐐瑰嚮銆岋紜 璁虹偣銆嶅紑濮嬭褰曘€?/div>`}
-        <div class="add-bar"><button class="add-btn" data-act="add-arg" data-cat="${esc(catId)}" data-motion="${esc(m.id)}">锛?娣诲姞璁虹偣</button></div>
+          : `<div class="no-result" style="text-align:left;padding:14px 0">还没有论点，点击「＋ 论点」开始记录。</div>`}
+        <div class="add-bar"><button class="add-btn" data-act="add-arg" data-cat="${esc(catId)}" data-motion="${esc(m.id)}">＋ 添加论点</button></div>
       </div>
     </section>`;
 }
@@ -277,23 +277,23 @@ function categoryHtml(c) {
     <section class="category" id="sec-${esc(c.id)}" data-sec="${esc(c.id)}">
       <div class="category-head">
         <div style="min-width:0">
-          <div class="category-kicker">Category 路 ${c.motions.length} motions / ${count} arguments</div>
+          <div class="category-kicker">Category · ${c.motions.length} motions / ${count} arguments</div>
           <h2 class="category-title">${hl(c.name)}</h2>
           ${c.description ? `<p class="category-desc">${hl(c.description)}</p>` : ''}
         </div>
         <div class="head-actions">
-          <button class="icon-btn" data-act="move-cat" data-id="${esc(c.id)}" data-dir="-1" title="涓婄Щ鍒嗙被">鈫?/button>
-          <button class="icon-btn" data-act="move-cat" data-id="${esc(c.id)}" data-dir="1" title="涓嬬Щ鍒嗙被">鈫?/button>
+          <button class="icon-btn" data-act="move-cat" data-id="${esc(c.id)}" data-dir="-1" title="上移分类">↑</button>
+          <button class="icon-btn" data-act="move-cat" data-id="${esc(c.id)}" data-dir="1" title="下移分类">↓</button>
           ${toggleBtn(c.id, collapsed)}
-          <button class="btn btn-ghost btn-sm" data-act="add-motion" data-cat="${esc(c.id)}">锛?杈╅</button>
-          <button class="icon-btn" data-act="edit-cat" data-cat="${esc(c.id)}" title="缂栬緫鍒嗙被">鉁?/button>
-          <button class="icon-btn danger" data-act="del-cat" data-cat="${esc(c.id)}" title="鍒犻櫎鍒嗙被">脳</button>
+          <button class="btn btn-ghost btn-sm" data-act="add-motion" data-cat="${esc(c.id)}">＋ 辩题</button>
+          <button class="icon-btn" data-act="edit-cat" data-cat="${esc(c.id)}" title="编辑分类">✎</button>
+          <button class="icon-btn danger" data-act="del-cat" data-cat="${esc(c.id)}" title="删除分类">×</button>
         </div>
       </div>
       <div class="category-body" ${collapsed ? 'hidden' : ''}>
         ${c.motions.length ? c.motions.map(m => motionHtml(m, c.id)).join('')
-          : `<div class="no-result" style="text-align:left;padding:16px">杩欎釜鍒嗙被杩樻病鏈夎京棰橈紝鐐瑰嚮銆岋紜 杈╅銆嶅紑濮嬫坊鍔犮€?/div>`}
-        <div class="add-bar"><button class="add-btn" data-act="add-motion" data-cat="${esc(c.id)}">锛?娣诲姞杈╅</button></div>
+          : `<div class="no-result" style="text-align:left;padding:16px">这个分类还没有辩题，点击「＋ 辩题」开始添加。</div>`}
+        <div class="add-bar"><button class="add-btn" data-act="add-motion" data-cat="${esc(c.id)}">＋ 添加辩题</button></div>
       </div>
     </section>`;
 }
@@ -302,7 +302,7 @@ function renderToc(data) {
   const toc = el('toc');
   let n = 0;
   if (!data.length) {
-    toc.innerHTML = `<div class="toc-empty">${ui.query ? '娌℃湁鍖归厤鐨勬潯鐩? : '杩樻病鏈夊唴瀹癸紝鍏堟柊寤轰竴涓垎绫诲惂'}</div>`;
+    toc.innerHTML = `<div class="toc-empty">${ui.query ? '没有匹配的条目' : '还没有内容，先新建一个分类吧'}</div>`;
   } else {
     toc.innerHTML = data.map(c => {
       n++;
@@ -321,19 +321,19 @@ function renderToc(data) {
         }).join('');
     }).join('');
   }
-  el('tocCount').textContent = n ? `${n} 涓潯鐩甡 : '';
+  el('tocCount').textContent = n ? `${n} 个条目` : '';
 }
 
 function renderContent(data) {
   const content = el('content');
   if (!state.categories.length) {
     content.innerHTML = `<div class="empty-state">
-      <div class="big">鈼?/div><h2>寮€濮嬪缓绔嬩綘鐨?Casefile</h2>
-      <p>鍏堝垱寤轰竴涓垎绫伙紙渚嬪銆岀幆澧冦€嶃€屾暀鑲层€嶃€屽浗闄呭叧绯汇€嶏級锛屽啀娣诲姞杈╅涓庤鐐广€?/p>
-      <button class="btn btn-primary" data-act="new-cat">锛?鏂板缓绗竴涓垎绫?/button>
+      <div class="big">◇</div><h2>开始建立你的 Casefile</h2>
+      <p>先创建一个分类（例如「环境」「教育」「国际关系」），再添加辩题与论点。</p>
+      <button class="btn btn-primary" data-act="new-cat">＋ 新建第一个分类</button>
     </div>`;
   } else if (!data.length) {
-    content.innerHTML = `<div class="empty-state"><div class="big">鈱?/div><h2>娌℃湁鎵惧埌鐩稿叧鍐呭</h2><p>璇曡瘯鏇寸煭鐨勫叧閿瘝锛屾垨娓呯┖鎼滅储妗嗐€?/p></div>`;
+    content.innerHTML = `<div class="empty-state"><div class="big">⌕</div><h2>没有找到相关内容</h2><p>试试更短的关键词，或清空搜索框。</p></div>`;
   } else {
     content.innerHTML = data.map(categoryHtml).join('');
   }
@@ -346,8 +346,8 @@ function render() {
   renderContent(data);
   const total = state.categories.reduce((n, c) => n + c.motions.length + c.motions.reduce((k, m) => k + (m.arguments || []).length, 0), 0);
   el('pageSub').textContent = ui.query
-    ? `鎼滅储銆?{ui.query.trim()}銆嵚?鏄剧ず ${data.length} 涓垎绫籤
-    : `${state.categories.length} 涓垎绫?路 ${total} 鏉¤褰?路 ${ui.readonly ? '鍏紑蹇収锛屼粎渚涙祻瑙? : '鐐瑰嚮宸︿晶鐩綍鍙烦杞?}`;
+    ? `搜索「${ui.query.trim()}」· 显示 ${data.length} 个分类`
+    : `${state.categories.length} 个分类 · ${total} 条记录 · ${ui.readonly ? '公开快照，仅供浏览' : '点击左侧目录可跳转'}`;
   try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
   updateActiveToc();
 }
@@ -373,7 +373,7 @@ function field(label, name, value, opts = {}) {
 }
 
 function stepRow(value) {
-  return `<div class="step-row"><span class="step-num">鈥?/span><input class="step-input" type="text" value="${esc(value)}" placeholder="渚嬪锛氭斂绛栭檷浣庝緵缁?><button type="button" class="icon-btn danger step-del" title="鍒犻櫎杩欎竴姝?>脳</button></div>`;
+  return `<div class="step-row"><span class="step-num">•</span><input class="step-input" type="text" value="${esc(value)}" placeholder="例如：政策降低供给"><button type="button" class="icon-btn danger step-del" title="删除这一步">×</button></div>`;
 }
 
 function openEditor(cfg) {
@@ -381,31 +381,31 @@ function openEditor(cfg) {
   el('modalTitle').textContent = cfg.title;
   let html = '';
   if (cfg.type === 'category') {
-    html = field('鍒嗙被鍚嶇О *', 'name', cfg.data.name, { placeholder: '渚嬪锛氱幆澧冩斂绛? }) +
-      field('鎻忚堪', 'description', cfg.data.description, { textarea: true, placeholder: '杩欎釜鍒嗙被娑电洊鍝簺绫诲瀷鐨勮京棰樷€? });
+    html = field('分类名称 *', 'name', cfg.data.name, { placeholder: '例如：环境政策' }) +
+      field('描述', 'description', cfg.data.description, { textarea: true, placeholder: '这个分类涵盖哪些类型的辩题…' });
   } else if (cfg.type === 'motion') {
-    html = field('杈╅ *', 'title', cfg.data.title, { placeholder: 'This House believes that鈥? }) +
-      field('鏍囩', 'tag', cfg.data.tag, { placeholder: '渚嬪锛欴omestic Policy / Economy' }) +
-      field('鑳屾櫙涓庡畾涔?, 'context', cfg.data.context, { textarea: true, placeholder: '瀹氫箟銆佽寖鍥淬€佸巻鍙茶儗鏅€? });
+    html = field('辩题 *', 'title', cfg.data.title, { placeholder: 'This House believes that…' }) +
+      field('标签', 'tag', cfg.data.tag, { placeholder: '例如：Domestic Policy / Economy' }) +
+      field('背景与定义', 'context', cfg.data.context, { textarea: true, placeholder: '定义、范围、历史背景…' });
   } else {
     const side = String(cfg.data.side || 'GOV').toUpperCase();
     html = `<div class="field-row">
-        <div class="field"><label>绔嬪満</label><select name="side">
-          <option value="GOV" ${side !== 'OPP' ? 'selected' : ''}>GOV / 姝ｆ柟</option>
-          <option value="OPP" ${side === 'OPP' ? 'selected' : ''}>OPP / 鍙嶆柟</option>
+        <div class="field"><label>立场</label><select name="side">
+          <option value="GOV" ${side !== 'OPP' ? 'selected' : ''}>GOV / 正方</option>
+          <option value="OPP" ${side === 'OPP' ? 'selected' : ''}>OPP / 反方</option>
         </select></div>
-        <div class="field"><label>璁腑</label><select name="slot">
-          ${SLOTS.map(s => `<option value="${s}" ${s === (cfg.data.slot || '鈥?) ? 'selected' : ''}>${s}</option>`).join('')}
+        <div class="field"><label>议席</label><select name="slot">
+          ${SLOTS.map(s => `<option value="${s}" ${s === (cfg.data.slot || '—') ? 'selected' : ''}>${s}</option>`).join('')}
         </select></div>
       </div>` +
-      field('璁虹偣鏍囬 *', 'title', cfg.data.title, { placeholder: '涓€鍙ヨ瘽姒傛嫭杩欎釜璁虹偣' }) +
-      field('鏍稿績涓诲紶', 'claim', cfg.data.claim, { textarea: true, placeholder: '杩欎釜璁虹偣鍒板簳鍦ㄨ浠€涔堬紵' }) +
-      `<div class="field"><label>閫昏緫閾?<span class="hint">鎸夐『搴忓～鍐欙紝灞曠ず涓?A 鈫?B 鈫?C</span></label>
+      field('论点标题 *', 'title', cfg.data.title, { placeholder: '一句话概括这个论点' }) +
+      field('核心主张', 'claim', cfg.data.claim, { textarea: true, placeholder: '这个论点到底在说什么？' }) +
+      `<div class="field"><label>逻辑链 <span class="hint">按顺序填写，展示为 A → B → C</span></label>
         <div class="logic-steps" id="logicSteps">${(cfg.data.logic && cfg.data.logic.length ? cfg.data.logic : ['']).map(stepRow).join('')}</div>
-        <button type="button" class="btn btn-ghost btn-sm" id="addStepBtn">锛?娣诲姞涓€姝?/button>
+        <button type="button" class="btn btn-ghost btn-sm" id="addStepBtn">＋ 添加一步</button>
       </div>` +
-      field('璇佹嵁 / 鏁版嵁', 'evidence', cfg.data.evidence, { textarea: true, placeholder: '鎶ュ憡銆佹暟瀛椼€佹渚嬧€? }) +
-      field('鏀婚槻棰勫垽', 'rebuttal', cfg.data.rebuttal, { textarea: true, placeholder: '瀵规柟鍙兘鎬庝箞鎵擄紵浣犲浣曞洖搴旓紵' });
+      field('证据 / 数据', 'evidence', cfg.data.evidence, { textarea: true, placeholder: '报告、数字、案例…' }) +
+      field('攻防预判', 'rebuttal', cfg.data.rebuttal, { textarea: true, placeholder: '对方可能怎么打？你如何回应？' });
   }
   el('modalBody').innerHTML = html + `<div class="form-error" id="formError"></div>`;
   el('modalBackdrop').hidden = false;
@@ -468,7 +468,7 @@ document.addEventListener('click', e => {
   const catId = btn.dataset.cat, motionId = btn.dataset.motion, id = btn.dataset.id;
   const cat = findCat(catId), motion = findMotion(catId, motionId), arg = findArg(catId, motionId, id);
 
-  if (act === 'new-cat' || act === 'addCategoryBtn') { openEditor({ type: 'category', title: '鏂板缓鍒嗙被', data: {}, onSubmit: d => { state.categories.push({ id: uid('c'), name: d.name, description: d.description, motions: [] }); commit('鍒嗙被宸插垱寤?); } }); return; }
+  if (act === 'new-cat' || act === 'addCategoryBtn') { openEditor({ type: 'category', title: '新建分类', data: {}, onSubmit: d => { state.categories.push({ id: uid('c'), name: d.name, description: d.description, motions: [] }); commit('分类已创建'); } }); return; }
 
   switch (act) {
     case 'move-cat': move(state.categories, id, Number(btn.dataset.dir)); commit(); break;
@@ -478,42 +478,42 @@ document.addEventListener('click', e => {
       commit(); break;
 
     case 'edit-cat':
-      openEditor({ type: 'category', title: '缂栬緫鍒嗙被', data: cat, onSubmit: d => { Object.assign(cat, { name: d.name, description: d.description }); commit('鍒嗙被宸叉洿鏂?); } }); break;
+      openEditor({ type: 'category', title: '编辑分类', data: cat, onSubmit: d => { Object.assign(cat, { name: d.name, description: d.description }); commit('分类已更新'); } }); break;
     case 'del-cat':
-      if (confirm(`纭畾鍒犻櫎鍒嗙被銆?{cat.name}銆嶅強鍏跺叏閮ㄨ京棰樺拰璁虹偣鍚楋紵姝ゆ搷浣滄棤娉曟挙閿€銆俙)) {
-        state.categories = state.categories.filter(c => c.id !== catId); commit('鍒嗙被宸插垹闄?);
+      if (confirm(`确定删除分类「${cat.name}」及其全部辩题和论点吗？此操作无法撤销。`)) {
+        state.categories = state.categories.filter(c => c.id !== catId); commit('分类已删除');
       } break;
 
     case 'add-motion':
-      openEditor({ type: 'motion', title: '鏂板缓杈╅', data: {}, onSubmit: d => {
+      openEditor({ type: 'motion', title: '新建辩题', data: {}, onSubmit: d => {
         cat.motions.push({ id: uid('m'), title: d.title, tag: d.tag, context: d.context, annotations: [], arguments: [] });
-        state.collapsed = state.collapsed.filter(x => x !== catId); commit('杈╅宸叉坊鍔?);
+        state.collapsed = state.collapsed.filter(x => x !== catId); commit('辩题已添加');
       } }); break;
     case 'edit-motion':
-      openEditor({ type: 'motion', title: '缂栬緫杈╅', data: motion, onSubmit: d => { Object.assign(motion, { title: d.title, tag: d.tag, context: d.context }); commit('杈╅宸叉洿鏂?); } }); break;
+      openEditor({ type: 'motion', title: '编辑辩题', data: motion, onSubmit: d => { Object.assign(motion, { title: d.title, tag: d.tag, context: d.context }); commit('辩题已更新'); } }); break;
     case 'del-motion':
-      if (confirm(`纭畾鍒犻櫎杈╅銆?{motion.title}銆嶅強鍏跺叏閮ㄨ鐐瑰悧锛焋)) {
-        cat.motions = cat.motions.filter(m => m.id !== motionId); commit('杈╅宸插垹闄?);
+      if (confirm(`确定删除辩题「${motion.title}」及其全部论点吗？`)) {
+        cat.motions = cat.motions.filter(m => m.id !== motionId); commit('辩题已删除');
       } break;
 
     case 'add-arg':
-      openEditor({ type: 'argument', title: '鏂板缓璁虹偣', data: {}, onSubmit: d => {
+      openEditor({ type: 'argument', title: '新建论点', data: {}, onSubmit: d => {
         motion.arguments.push({ id: uid('a'), side: d.side, slot: d.slot, title: d.title, claim: d.claim,
           logic: d.logic, evidence: d.evidence, rebuttal: d.rebuttal, annotations: [] });
-        state.collapsed = state.collapsed.filter(x => x !== catId && x !== motionId); commit('璁虹偣宸叉坊鍔?);
+        state.collapsed = state.collapsed.filter(x => x !== catId && x !== motionId); commit('论点已添加');
       } }); break;
     case 'edit-arg':
-      openEditor({ type: 'argument', title: '缂栬緫璁虹偣', data: arg, onSubmit: d => {
+      openEditor({ type: 'argument', title: '编辑论点', data: arg, onSubmit: d => {
         Object.assign(arg, { side: d.side, slot: d.slot, title: d.title, claim: d.claim,
-          logic: d.logic, evidence: d.evidence, rebuttal: d.rebuttal }); commit('璁虹偣宸叉洿鏂?);
+          logic: d.logic, evidence: d.evidence, rebuttal: d.rebuttal }); commit('论点已更新');
       } }); break;
     case 'dup-arg':
-      motion.arguments.push({ ...clone(arg), id: uid('a'), title: arg.title + '锛堝壇鏈級',
+      motion.arguments.push({ ...clone(arg), id: uid('a'), title: arg.title + '（副本）',
         annotations: clone(arg.annotations || []).map(n => ({ ...n, id: uid('n') })) });
-      commit('璁虹偣宸插鍒?); break;
+      commit('论点已复制'); break;
     case 'del-arg':
-      if (confirm(`纭畾鍒犻櫎璁虹偣銆?{arg.title}銆嶅悧锛焋)) {
-        motion.arguments = motion.arguments.filter(a => a.id !== id); commit('璁虹偣宸插垹闄?);
+      if (confirm(`确定删除论点「${arg.title}」吗？`)) {
+        motion.arguments = motion.arguments.filter(a => a.id !== id); commit('论点已删除');
       } break;
 
     case 'move-arg': move(motion.arguments, id, Number(btn.dataset.dir)); commit(); break;
@@ -527,21 +527,21 @@ document.addEventListener('click', e => {
     case 'note-save': {
       const owner = findOwner(btn.dataset.kind, id);
       const text = el('noteInput').value.trim();
-      if (!text) { toast('鎵规敞鍐呭涓嶈兘涓虹┖'); break; }
+      if (!text) { toast('批注内容不能为空'); break; }
       owner.annotations.push(anno(text));
-      ui.noteComposer = null; commit('鎵规敞宸叉坊鍔?); break;
+      ui.noteComposer = null; commit('批注已添加'); break;
     }
     case 'del-note': {
       const owner = findOwner(btn.dataset.kind, id);
       owner.annotations = owner.annotations.filter(n => n.id !== btn.dataset.note);
-      commit('鎵规敞宸插垹闄?); break;
+      commit('批注已删除'); break;
     }
   }
 });
 
 el('addCategoryBtn').addEventListener('click', () => {
-  openEditor({ type: 'category', title: '鏂板缓鍒嗙被', data: {}, onSubmit: d => {
-    state.categories.push({ id: uid('c'), name: d.name, description: d.description, motions: [] }); commit('鍒嗙被宸插垱寤?);
+  openEditor({ type: 'category', title: '新建分类', data: {}, onSubmit: d => {
+    state.categories.push({ id: uid('c'), name: d.name, description: d.description, motions: [] }); commit('分类已创建');
   } });
 });
 
@@ -581,7 +581,7 @@ el('modalForm').addEventListener('submit', e => {
   const d = collectEditor();
   const required = d.name || d.title;
   if (!required) {
-    el('formError').textContent = '璇峰～鍐欏甫 * 鐨勫繀濉」';
+    el('formError').textContent = '请填写带 * 的必填项';
     return;
   }
   const fn = ui.submit;
@@ -611,7 +611,7 @@ el('exportBtn').addEventListener('click', () => {
   a.download = `debate-casefile-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('澶囦唤鏂囦欢宸插鍑?);
+  toast('备份文件已导出');
 });
 
 el('importBtn').addEventListener('click', () => el('importFile').click());
@@ -622,12 +622,12 @@ el('importFile').addEventListener('change', e => {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      if (!parsed || !Array.isArray(parsed.categories)) throw new Error('鏍煎紡涓嶆纭?);
-      if (!confirm('瀵煎叆灏嗘浛鎹㈠綋鍓嶅叏閮ㄥ唴瀹广€傚缓璁厛瀵煎嚭澶囦唤銆傜‘瀹氱户缁悧锛?)) return;
+      if (!parsed || !Array.isArray(parsed.categories)) throw new Error('格式不正确');
+      if (!confirm('导入将替换当前全部内容。建议先导出备份。确定继续吗？')) return;
       state = normalize(parsed);
       ui.query = ''; el('searchInput').value = ''; ui.noteComposer = null;
-      commit('澶囦唤宸插鍏?);
-    } catch (err) { toast('瀵煎叆澶辫触锛氫笉鏄湁鏁堢殑 Casefile 澶囦唤'); }
+      commit('备份已导入');
+    } catch (err) { toast('导入失败：不是有效的 Casefile 备份'); }
   };
   reader.readAsText(file);
   e.target.value = '';
@@ -647,7 +647,7 @@ function downloadJson(filename, obj) {
 
 el('snapshotBtn').addEventListener('click', () => {
   downloadJson('data.json', state);
-  toast('宸茬敓鎴?data.json锛屾浛鎹㈤」鐩腑鐨勫悓鍚嶆枃浠跺苟閲嶆柊閮ㄧ讲鍗冲彲鏇存柊鍏紑鍐呭');
+  toast('已生成 data.json，替换项目中的同名文件并重新部署即可更新公开内容');
 });
 
 async function boot() {
@@ -662,10 +662,10 @@ async function boot() {
           ui.readonly = true;
           document.body.classList.add('readonly');
           el('readonlyBanner').hidden = false;
-          el('pageFooter').textContent = '鍏紑蹇収 路 鍐呭鐢辩淮鎶よ€呮洿鏂?;
+          el('pageFooter').textContent = '公开快照 · 内容由维护者更新';
         }
       }
-    } catch (e) { /* 娌℃湁鏁版嵁鏂囦欢鏃朵娇鐢ㄦ湰鍦扮紪杈戞ā寮?*/ }
+    } catch (e) { /* 没有数据文件时使用本地编辑模式 */ }
   }
   render();
   save();

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "settings": {
+    "title": "JanetZ 的 Casefile -- not the best, so try your best",
+    "announcement": "版本1.31（12月8日）更新：\n1. 新增了计时器功能：在右下角，可以用来复述\n2. 新增了首页公告的功能用来骚扰你们的眼睛\n3. 新增了两道例辩辩题：在搜索框搜索“例辩”或者“FLTRP”等标签即可搜到对应来源的辩题\n4. 修复了已知问题（辩位名称错误，网站加载慢）"
+  },
+  "collapsed": [],
+  "categories": [
+    {
+      "id": "c_env",
+      "name": "环境",
+      "description": "自然灾害 能源分配优先级 技术进步",
+      "motions": [
+        {
+          "id": "m_plastic",
+          "title": "这是样题This House would ban single-use plastics",
+          "tag": "Domestic Policy",
+          "context": "定义：一次性塑料指使用一次后即被丢弃的塑料包装、餐具与购物袋。禁用范围为零售与餐饮场景。",
+          "annotations": [
+            {
+              "id": "n_mxdfsvesbvl1y",
+              "text": "注意区分「禁用」与「收费」：OPP 容易攻击全面禁用不可行，可预备分级实施的替代方案。",
+              "createdAt": "12-07 09:30"
+            }
+          ],
+          "arguments": [
+            {
+              "id": "a_plastic_gov",
+              "side": "GOV",
+              "slot": "PM",
+              "title": "减少海洋塑料入海量",
+              "claim": "一次性塑料回收率低、生命周期短，是海洋塑料污染的重要来源；从供给端禁用能直接减少入海量。",
+              "logic": [
+                "一次性塑料消费量大且回收率极低",
+                "未被回收的塑料经雨水与河流进入海洋",
+                "海洋生物误食并形成微塑料，进入食物链",
+                "禁用削减市场供给 → 源头减少入海量"
+              ],
+              "evidence": "UNEP 估计每年约 1100 万吨塑料进入海洋生态系统。",
+              "rebuttal": "预判 OPP：替代材料（纸、生物塑料）碳足迹可能更高。回应：做生命周期比较，且政策允许对医疗等场景设例外。",
+              "annotations": [
+                {
+                  "id": "n_mxdfsvet6q1le",
+                  "text": "逻辑链第 2 步最需要数据支撑，赛前查一条具体流域数据。",
+                  "createdAt": "12-07 09:32"
+                }
+              ]
+            },
+            {
+              "id": "a_plastic_opp",
+              "side": "OPP",
+              "slot": "LO",
+              "title": "禁用成本转嫁给低收入群体",
+              "claim": "一次性塑料廉价且卫生，全面禁用会抬高包装成本，最终由消费者与小商户承担。",
+              "logic": [
+                "替代包装材料单位成本更高",
+                "小商户与低收入消费者价格弹性更大",
+                "成本上升 → 生活负担加重、卫生标准下降",
+                "应改用押金返还与回收激励而非禁用"
+              ],
+              "evidence": "",
+              "rebuttal": "预判 GOV：可用补贴缓冲。回应：补贴的财政成本与执行难度同样需要被计入。",
+              "annotations": []
+            }
+          ]
+        },
+        {
+          "id": "m_nuclear",
+          "title": "这是样题This House believes nuclear energy is necessary for a low-carbon future",
+          "tag": "Environment",
+          "context": "",
+          "annotations": [],
+          "arguments": [
+            {
+              "id": "a_nuclear_gov",
+              "side": "GOV",
+              "slot": "PM",
+              "title": "核电提供稳定的基荷电力",
+              "claim": "风光出力间歇性强，核电可全天候稳定供电，是可再生能源组合的必要补充。",
+              "logic": [
+                "低碳转型需要持续稳定的电力供给",
+                "风光依赖天气，存在日内与季节波动",
+                "储能成本与规模目前难以完全补足波动",
+                "核电提供低碳基荷 → 提高电网可靠性"
+              ],
+              "evidence": "",
+              "rebuttal": "",
+              "annotations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_edu",
+      "name": "教育与学术",
+      "description": "评估方式、课程设计、教育公平",
+      "motions": [
+        {
+          "id": "m_grades",
+          "title": "这是样题This House would abolish letter grades in universities",
+          "tag": "Education",
+          "context": "定义：取消字母等级，改为通过/不通过与详细书面反馈。",
+          "annotations": [],
+          "arguments": [
+            {
+              "id": "a_grades_gov",
+              "side": "GOV",
+              "slot": "PM",
+              "title": "字母等级挤压深度学习",
+              "claim": "等级导向使学生追求分数最大化而非理解，减少探索性学习与反馈质量。",
+              "logic": [
+                "等级是稀缺且高可见度的外部激励",
+                "学生据此优化投入，优先选择易得分任务",
+                "探索与试错被回避 → 深度学习受损",
+                "取消等级、强化反馈可重建学习动机"
+              ],
+              "evidence": "",
+              "rebuttal": "预判 OPP：雇主需要筛选信号。回应：可用作品集与标准化能力测评替代。",
+              "annotations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_mxdg1wzdj6dqt",
+      "name": "AI",
+      "description": "",
+      "motions": []
+    },
+    {
+      "id": "c_mxe5tnqgzenv2",
+      "name": "教育",
+      "description": "中高考 成绩的重要程度  家庭教育 社会化教育  职业教育与高等教育  线上课",
+      "motions": [
+        {
+          "id": "m_mxe5zahmkek8g",
+          "title": "TH suggests mess around and find out parenting （MAFO parenting)",
+          "tag": "例辩",
+          "context": "Info slide: let kids experience natural consequences of thier actions rather than having parents constantly intervene or rescue them.",
+          "annotations": [],
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "c_mxe68gmkw7b8f",
+      "name": "经济",
+      "description": "消费与市场 营销策略",
+      "motions": [
+        {
+          "id": "m_mxe6chtlfjb9i",
+          "title": "THW ban buy-now-pay-later",
+          "tag": "例辩",
+          "context": "",
+          "annotations": [],
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

@@ -695,6 +695,107 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !el('announcementBackdrop').hidden) el('announcementBackdrop').hidden = true;
 });
 
+/* ---------- Timer ---------- */
+
+const TIMER_DURATION = 7 * 60;
+const timerState = { running: false, elapsed: 0, last: 0, interval: null };
+
+function fmtTimer(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function renderTimer() {
+  const display = el('timerDisplay');
+  display.classList.remove('warn', 'over-yellow', 'over-red');
+  const overtime = timerState.elapsed >= TIMER_DURATION;
+  let text;
+  if (!overtime) {
+    const remain = Math.max(0, Math.ceil(TIMER_DURATION - timerState.elapsed));
+    text = fmtTimer(remain);
+    if (remain <= 15) display.classList.add('warn');
+  } else {
+    const over = Math.floor(timerState.elapsed - TIMER_DURATION);
+    text = '+' + fmtTimer(over);
+    display.classList.add(over < 15 ? 'over-yellow' : 'over-red');
+  }
+  if (display.textContent !== text) display.textContent = text;
+  const progress = Math.min(1, timerState.elapsed / TIMER_DURATION);
+  el('timerBarMask').style.width = `${(1 - progress) * 100}%`;
+  el('timerBarColors').style.background = overtime ? '#ef4444' : '';
+  el('timerStart').textContent = timerState.running ? '暂停' : '开始';
+}
+
+function tickTimer() {
+  const now = Date.now();
+  timerState.elapsed += (now - timerState.last) / 1000;
+  timerState.last = now;
+  renderTimer();
+}
+
+function startTimer() {
+  if (timerState.running) return;
+  timerState.running = true;
+  timerState.last = Date.now();
+  timerState.interval = setInterval(tickTimer, 200);
+  renderTimer();
+}
+
+function pauseTimer() {
+  timerState.running = false;
+  if (timerState.interval) clearInterval(timerState.interval);
+  timerState.interval = null;
+  renderTimer();
+}
+
+function resetTimer() {
+  pauseTimer();
+  timerState.elapsed = 0;
+  renderTimer();
+}
+
+el('timerToggle').addEventListener('click', () => {
+  const panel = el('timerPanel');
+  if (panel.hidden) {
+    panel.hidden = false;
+    if (!panel.style.left) {
+      panel.style.left = `${Math.max(12, window.innerWidth - 344)}px`;
+      panel.style.top = '100px';
+    }
+    renderTimer();
+  } else {
+    panel.hidden = true;
+  }
+});
+
+el('timerClose').addEventListener('click', () => { el('timerPanel').hidden = true; });
+el('timerStart').addEventListener('click', () => timerState.running ? pauseTimer() : startTimer());
+el('timerReset').addEventListener('click', resetTimer);
+
+let timerDrag = null;
+el('timerHandle').addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  const panel = el('timerPanel');
+  const r = panel.getBoundingClientRect();
+  timerDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
+  e.currentTarget.setPointerCapture(e.pointerId);
+});
+el('timerHandle').addEventListener('pointermove', e => {
+  if (!timerDrag) return;
+  const panel = el('timerPanel');
+  const left = Math.min(Math.max(8, e.clientX - timerDrag.dx), window.innerWidth - timerDrag.w - 8);
+  const top = Math.min(Math.max(8, e.clientY - timerDrag.dy), window.innerHeight - timerDrag.h - 8);
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+  panel.style.right = 'auto';
+  panel.style.bottom = 'auto';
+});
+el('timerHandle').addEventListener('pointerup', () => { timerDrag = null; });
+el('timerHandle').addEventListener('pointercancel', () => { timerDrag = null; });
+
+renderTimer();
+
 async function boot() {
   const editMode = new URLSearchParams(location.search).has('edit');
   if (!editMode) {

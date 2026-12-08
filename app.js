@@ -20,7 +20,7 @@ function stamp() {
 
 const SEED = {
   version: 1,
-  settings: { title: DEFAULT_TITLE, background: '', announcement: '' },
+  settings: { title: DEFAULT_TITLE, announcement: '' },
   collapsed: [],
   categories: [
     {
@@ -97,7 +97,7 @@ function normalize(d) {
   const s = d.settings || {};
   return {
     version: 1,
-    settings: { title: s.title || DEFAULT_TITLE, background: typeof s.background === 'string' ? s.background : '', announcement: typeof s.announcement === 'string' ? s.announcement : '' },
+    settings: { title: s.title || DEFAULT_TITLE, announcement: typeof s.announcement === 'string' ? s.announcement : '' },
     collapsed: safeArr(d.collapsed),
     categories: safeArr(d.categories).map(c => ({
       id: c.id || uid('c'), name: c.name || '未命名分类', description: c.description || '',
@@ -347,13 +347,10 @@ function applySettings() {
   const s = state.settings || {};
   const title = s.title || DEFAULT_TITLE;
   if (el('pageTitle') && el('pageTitle').textContent !== title) el('pageTitle').textContent = title;
-  const bg = s.background || '';
-  document.body.style.backgroundImage = bg
-    ? `linear-gradient(rgba(246,247,249,.38), rgba(246,247,249,.38)), url("${bg.replace(/"/g, '%22')}")`
-    : '';
-  document.body.style.backgroundSize = bg ? 'cover' : '';
-  document.body.style.backgroundPosition = bg ? 'center' : '';
-  document.body.style.backgroundAttachment = bg ? 'fixed' : '';
+  document.body.style.backgroundImage = '';
+  document.body.style.backgroundSize = '';
+  document.body.style.backgroundPosition = '';
+  document.body.style.backgroundAttachment = '';
 }
 
 function render() {
@@ -378,29 +375,6 @@ function updateActiveToc() {
   }
   const id = active ? active.dataset.sec : '';
   document.querySelectorAll('.toc-item').forEach(a => a.classList.toggle('active', a.dataset.target === id));
-}
-
-/* ---------- Image helper ---------- */
-
-function compressImage(file, maxSize = 1600, quality = 0.82) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('read failed'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('decode failed'));
-      img.onload = () => {
-        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
 }
 
 /* ---------- Editor modal ---------- */
@@ -429,15 +403,7 @@ function openEditor(cfg) {
       field('标签', 'tag', cfg.data.tag, { placeholder: '例如：Domestic Policy / Economy' }) +
       field('背景与定义', 'context', cfg.data.context, { textarea: true, placeholder: '定义、范围、历史背景…' });
   } else if (cfg.type === 'settings') {
-    const bg = cfg.data.background || '';
     html = field('网站标题 *', 'title', cfg.data.title || DEFAULT_TITLE, { placeholder: DEFAULT_TITLE }) +
-      `<div class="field">
-        <label>背景图片 <span class="hint">从电脑选择，压缩后存入公开快照</span></label>
-        <input type="file" id="bgFile" accept="image/*">
-        <div class="settings-preview" id="bgPreview">${bg ? `<img src="${esc(bg)}" alt="背景预览">` : '未设置背景'}</div>
-        <input type="hidden" name="background" id="bgValue" value="${esc(bg)}">
-        <div class="settings-actions"><button type="button" class="btn btn-ghost btn-sm" id="clearBgBtn">清除背景</button></div>
-      </div>` +
       field('首页公告', 'announcement', cfg.data.announcement || '', {
         textarea: true,
         placeholder: '例如：本站已更新，欢迎查看新内容。留空则不弹公告。',
@@ -480,7 +446,7 @@ function collectEditor() {
   const logic = [...el('modalBody').querySelectorAll('.step-input')].map(i => i.value.trim()).filter(Boolean);
   return { name: get('name'), description: get('description'), title: get('title'), tag: get('tag'),
     context: get('context'), side: get('side'), slot: get('slot'), claim: get('claim'),
-    logic, evidence: get('evidence'), rebuttal: get('rebuttal'), background: get('background'),
+    logic, evidence: get('evidence'), rebuttal: get('rebuttal'),
     announcement: get('announcement') };
 }
 
@@ -604,7 +570,7 @@ el('addCategoryBtn').addEventListener('click', () => {
 
 el('settingsBtn').addEventListener('click', () => {
   openEditor({ type: 'settings', title: '个性化设置', data: state.settings || {}, onSubmit: d => {
-    state.settings = { title: d.title || DEFAULT_TITLE, background: d.background || '', announcement: d.announcement || '' };
+    state.settings = { title: d.title || DEFAULT_TITLE, announcement: d.announcement || '' };
     commit('个性化设置已保存');
   } });
 });
@@ -636,25 +602,6 @@ el('modalBody').addEventListener('click', e => {
   if (e.target.closest('.step-del')) {
     const row = e.target.closest('.step-row');
     if (el('logicSteps').children.length > 1) row.remove(); else row.querySelector('input').value = '';
-  }
-  if (e.target.closest('#clearBgBtn')) {
-    el('bgValue').value = '';
-    el('bgPreview').textContent = '未设置背景';
-    el('bgFile').value = '';
-  }
-});
-
-el('modalBody').addEventListener('change', async e => {
-  if (!e.target || e.target.id !== 'bgFile') return;
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  try {
-    const dataUrl = await compressImage(file);
-    el('bgValue').value = dataUrl;
-    el('bgPreview').innerHTML = `<img src="${dataUrl}" alt="背景预览">`;
-    toast('图片已读取，保存后生效');
-  } catch (err) {
-    toast('图片读取失败，请换一张试试');
   }
 });
 

@@ -85,6 +85,27 @@
     </div>
   </div>
 
+  <button id="timerToggle" class="timer-toggle" title="打开计时器" aria-label="打开计时器">⏱</button>
+
+  <section id="timerPanel" class="timer-panel" hidden>
+    <div class="timer-handle" id="timerHandle">
+      <span>辩题计时器 · 7 分钟</span>
+      <button type="button" class="icon-btn" id="timerClose" aria-label="关闭计时器">×</button>
+    </div>
+    <div class="timer-content">
+      <div class="timer-display" id="timerDisplay">07:00</div>
+      <div class="timer-bar-track">
+        <div class="timer-bar-colors" id="timerBarColors"></div>
+        <div class="timer-bar-mask" id="timerBarMask"></div>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="btn btn-primary btn-sm" id="timerStart">开始</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="timerReset">重置</button>
+      </div>
+      <div class="timer-note">固定 7 分钟 · 可超时并继续正计时</div>
+    </div>
+  </section>
+
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="app.js"></script>

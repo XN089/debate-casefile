@@ -2,7 +2,9 @@
 
 const STORAGE_KEY = 'debate-casefile-v1';
 const DEFAULT_TITLE = 'XinningZ的casefile';
-const SLOTS = ['—', 'PM', 'LO', 'MG', 'MO', 'GW', 'OW', 'GL', 'OL'];
+const GOV_SLOTS = ['—', 'PM', 'DPM', 'MG', 'GW'];
+const OPP_SLOTS = ['—', 'LO', 'DLO', 'MO', 'OW'];
+const SLOTS = ['—', 'PM', 'DPM', 'MG', 'GW', 'LO', 'DLO', 'MO', 'OW'];
 
 function uid(prefix) {
   return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -391,6 +393,12 @@ function stepRow(value) {
   return `<div class="step-row"><span class="step-num">•</span><input class="step-input" type="text" value="${esc(value)}" placeholder="例如：政策降低供给"><button type="button" class="icon-btn danger step-del" title="删除这一步">×</button></div>`;
 }
 
+function slotOptions(side, current) {
+  const list = String(side).toUpperCase() === 'OPP' ? OPP_SLOTS : GOV_SLOTS;
+  const selected = list.includes(current) ? current : '—';
+  return list.map(s => `<option value="${s}" ${s === selected ? 'selected' : ''}>${s}</option>`).join('');
+}
+
 function openEditor(cfg) {
   ui.submit = cfg.onSubmit;
   el('modalTitle').textContent = cfg.title;
@@ -416,8 +424,8 @@ function openEditor(cfg) {
           <option value="GOV" ${side !== 'OPP' ? 'selected' : ''}>GOV / 正方</option>
           <option value="OPP" ${side === 'OPP' ? 'selected' : ''}>OPP / 反方</option>
         </select></div>
-        <div class="field"><label>议席</label><select name="slot">
-          ${SLOTS.map(s => `<option value="${s}" ${s === (cfg.data.slot || '—') ? 'selected' : ''}>${s}</option>`).join('')}
+        <div class="field"><label>辩位</label><select name="slot">
+          ${slotOptions(side, cfg.data.slot)}
         </select></div>
       </div>` +
       field('论点标题 *', 'title', cfg.data.title, { placeholder: '一句话概括这个论点' }) +
@@ -602,6 +610,13 @@ el('modalBody').addEventListener('click', e => {
   if (e.target.closest('.step-del')) {
     const row = e.target.closest('.step-row');
     if (el('logicSteps').children.length > 1) row.remove(); else row.querySelector('input').value = '';
+  }
+});
+
+el('modalBody').addEventListener('change', e => {
+  if (e.target && e.target.name === 'side') {
+    const slot = el('modalBody').querySelector('[name="slot"]');
+    if (slot) slot.innerHTML = slotOptions(e.target.value, slot.value);
   }
 });
 

@@ -346,6 +346,50 @@ mark { background: #fff2a8; color: inherit; border-radius: 2px; padding: 0 1px; 
 .toast[hidden] { display: none; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* ---------- Timer ---------- */
+.timer-toggle {
+  position: fixed; right: 22px; bottom: 22px; z-index: 140;
+  width: 46px; height: 46px; border-radius: 50%; border: none;
+  background: var(--accent); color: #fff; font-size: 21px; line-height: 1;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, .32); cursor: pointer;
+}
+.timer-toggle:hover { background: #4338ca; }
+.timer-panel {
+  position: fixed; left: 24px; top: 100px; z-index: 150;
+  width: 320px; background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: 0 18px 50px rgba(12, 17, 28, .22);
+  overflow: hidden; user-select: none;
+}
+.timer-panel[hidden] { display: none; }
+.timer-handle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px 10px 16px; background: #1f2937; color: #e5e7eb;
+  font-size: 13px; font-weight: 700; cursor: move; touch-action: none;
+}
+.timer-content { padding: 16px 18px 14px; }
+.timer-display {
+  text-align: center; font-size: 46px; font-weight: 800; line-height: 1.1;
+  letter-spacing: 1px; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.timer-display.warn, .timer-display.over-yellow { color: #f5b301; }
+.timer-display.over-yellow { animation: timer-blink .7s infinite; }
+.timer-display.over-red { color: #ef4444; animation: timer-blink .7s infinite; }
+@keyframes timer-blink { 50% { opacity: .22; } }
+.timer-bar-track {
+  position: relative; height: 18px; margin: 14px 0 12px;
+  border-radius: 9px; overflow: hidden; background: #e5e7eb;
+}
+.timer-bar-colors {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right,
+    #9ca3af 0%, #9ca3af 14.2857%,
+    #2563eb 14.2857%, #2563eb 85.7143%,
+    #9ca3af 85.7143%, #9ca3af 100%);
+}
+.timer-bar-mask { position: absolute; top: 0; right: 0; bottom: 0; background: #e5e7eb; width: 0%; }
+.timer-controls { display: flex; gap: 8px; justify-content: center; }
+.timer-note { margin-top: 10px; text-align: center; font-size: 11.5px; color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .sidebar { width: 240px; flex-basis: 240px; }
